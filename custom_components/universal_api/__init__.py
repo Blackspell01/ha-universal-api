@@ -12,9 +12,14 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
         session = async_get_clientsession(hass)
         
         async with session.request(method, url, json=payload, headers=headers) as resp:
+            try:
+                content = await resp.json(content_type=None)
+            except Exception:
+                content = await resp.text()
+
             return {
                 "status": resp.status,
-                "content": await resp.json(content_type=None),
+                "content": content,
                 "headers": dict(resp.headers),
             }
 
