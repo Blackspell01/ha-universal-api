@@ -1,0 +1,10 @@
+{
+  "domain": "universal_api",
+  "name": "Universal REST API",
+  "iot_class": "local_polling",
+  "config_flow": true,
+  "version": "1.0.0",
+  "codeowners": ["@Blackspell01"],
+  "documentation": "https://github.com/Blackspell01/homeassistant-api-caller",
+  "requirements": []
+}

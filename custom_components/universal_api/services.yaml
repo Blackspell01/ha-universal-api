@@ -1,0 +1,32 @@
+universal_request:
+  name: Universal REST API Request
+  description: Sendet einen HTTP-Request an eine beliebige URL und gibt die Antwort zurück.
+  fields:
+    url:
+      name: URL
+      description: Die Ziel-URL (z.B. http://192.168.1.100/api/state)
+      required: true
+      example: "http://192.168.1.100/api/state"
+      selector:
+        text:
+    method:
+      name: Methode
+      description: Die HTTP-Methode.
+      default: GET
+      selector:
+        select:
+          options:
+            - GET
+            - POST
+    payload:
+      name: Payload
+      description: Inhalt der Anfrage als JSON-Objekt oder Text.
+      required: false
+      selector:
+        object:
+    headers:
+      name: Headers
+      description: Optionale HTTP-Header als Key-Value-Objekt.
+      required: false
+      selector:
+        object:
